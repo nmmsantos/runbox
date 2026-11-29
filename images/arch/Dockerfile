@@ -96,6 +96,7 @@ RUN --mount=type=bind,from=build,source=/paru-git.pkg.tar.zst,target=/paru-git.p
     # =============================================================================
     # pacman finish
     # =============================================================================
+    && find /var/cache/pacman/pkg -mindepth 1 -maxdepth 1 -type d -name 'download-*' -exec rm -rf {} + \
     && yes | pacman -Scc
 
 USER "$RUNBOX_USER"
@@ -235,6 +236,7 @@ RUN \
     # =============================================================================
     # paru finish
     # =============================================================================
+    && sudo find /var/cache/pacman/pkg -mindepth 1 -maxdepth 1 -type d -name 'download-*' -exec rm -rf {} + \
     && yes | paru -Scc \
     # =============================================================================
     # dirs
